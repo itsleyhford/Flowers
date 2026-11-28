@@ -54,6 +54,13 @@ export default function App() {
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <filter id="soft" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1600" height="1200">
+            <feGaussianBlur stdDeviation="1.4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
           <radialGradient id="ground">
             <stop offset="0" stopColor="#3dffb0" stopOpacity="0.3" />
             <stop offset="1" stopColor="#3dffb0" stopOpacity="0" />

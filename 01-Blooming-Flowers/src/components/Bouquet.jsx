@@ -1,39 +1,52 @@
-import { Breath, Cosmos, Daisy, Lavender, Lily, Rose, Sunflower, Tulip } from './Blooms.jsx'
+import { Breath, Daisy, Lavender, Lily, Sunflower, Tulip } from './Blooms.jsx'
+import { Bud, Chamomile, Dahlia, RayFlower } from './Realistic.jsx'
 
-const HEADS = { rose: Rose, tulip: Tulip, daisy: Daisy, sunflower: Sunflower, lily: Lily, cosmos: Cosmos, lavender: Lavender, breath: Breath }
+const Gerbera = (p) => <RayFlower {...p} kind="gerbera" />
+const Aster = (p) => <RayFlower {...p} kind="aster" />
 
+const HEADS = { gerbera: Gerbera, aster: Aster, dahlia: Dahlia, chamomile: Chamomile, bud: Bud, tulip: Tulip, daisy: Daisy, sunflower: Sunflower, lily: Lily, lavender: Lavender, breath: Breath }
+
+// colours are [tip, middle, base]
 const C = {
-  roseRed: ['#ffd0dc', '#ff3d6e', '#9e0b34'],
-  rosePink: ['#ffe0f0', '#ff6fb5', '#a8105e'],
-  rosePeach: ['#ffe8d9', '#ff9e7a', '#c2452b'],
-  tulipCoral: ['#ffe1d6', '#ff7a59', '#b8321c'],
-  tulipViolet: ['#efe2ff', '#a66bff', '#5b1fb3'],
+  pink: ['#ffe4ef', '#ff7eb3', '#c2185b'],
+  blush: ['#fff7fb', '#ffc6de', '#e0679b'],
+  magenta: ['#ffc2e6', '#ff3fa4', '#9c0f5f'],
+  orange: ['#ffd9b8', '#ff8a3d', '#d9480f'],
+  yellow: ['#fff3a8', '#ffd21f', '#e08a00'],
+  red: ['#ff9a9a', '#e01b3c', '#7a0620'],
+  asterBlue: ['#dce7ff', '#5b8cff', '#2747b8'],
+  asterViolet: ['#efe6ff', '#a98bff', '#5b3cc4'],
+  asterPink: ['#ffe6f6', '#f08bd0', '#a3307f'],
   tulipGold: ['#fff5cc', '#ffd23f', '#d98a0b'],
   lily: ['#ffffff', '#ffb3d6', '#ff4f9a'],
-  cyan: ['#e0fcff', '#3fe3ff', '#0a6390'],
-  violet: ['#f1e6ff', '#b67cff', '#5a1fb8'],
   lavender: ['#e9dcff', '#9b6bff', '#5a2db0'],
   periwinkle: ['#e3e8ff', '#7c8cff', '#3a3fb3'],
+  budPink: ['#ffd0e6', '#ff6fb5'],
+  budGold: ['#fff1b0', '#ffc93c'],
 }
 
 // head position (x, y), kind, size, colours — listed in the order the stems grow
 const FLOWERS = [
-  { type: 'lavender', x: 345, y: 315, s: 62, c: C.lavender },
-  { type: 'lavender', x: 855, y: 318, s: 62, c: C.periwinkle },
-  { type: 'breath', x: 415, y: 235, s: 42 },
-  { type: 'breath', x: 790, y: 240, s: 42 },
-  { type: 'cosmos', x: 520, y: 205, s: 42, c: C.cyan },
-  { type: 'cosmos', x: 690, y: 200, s: 42, c: C.violet },
-  { type: 'sunflower', x: 440, y: 315, s: 50 },
-  { type: 'lily', x: 765, y: 312, s: 58, c: C.lily },
-  { type: 'rose', x: 600, y: 255, s: 50, c: C.roseRed },
-  { type: 'rose', x: 528, y: 318, s: 34, c: C.rosePeach },
-  { type: 'tulip', x: 676, y: 330, s: 34, c: C.tulipGold },
-  { type: 'tulip', x: 395, y: 400, s: 42, c: C.tulipCoral },
-  { type: 'tulip', x: 805, y: 400, s: 42, c: C.tulipViolet },
-  { type: 'daisy', x: 512, y: 405, s: 38 },
-  { type: 'daisy', x: 692, y: 410, s: 36 },
-  { type: 'rose', x: 600, y: 390, s: 40, c: C.rosePink },
+  { type: 'lavender', x: 345, y: 318, s: 62, c: C.lavender },
+  { type: 'lavender', x: 855, y: 322, s: 62, c: C.periwinkle },
+  { type: 'bud', x: 455, y: 200, s: 22, c: C.budPink },
+  { type: 'bud', x: 760, y: 205, s: 22, c: C.budGold },
+  { type: 'chamomile', x: 600, y: 190, s: 40 },
+  { type: 'breath', x: 395, y: 245, s: 40 },
+  { type: 'breath', x: 815, y: 250, s: 40 },
+  { type: 'aster', x: 520, y: 215, s: 57, c: C.asterBlue },
+  { type: 'gerbera', x: 685, y: 215, s: 62, c: C.yellow },
+  { type: 'gerbera', x: 440, y: 290, s: 60, c: C.blush },
+  { type: 'dahlia', x: 600, y: 270, s: 60, c: C.red },
+  { type: 'lily', x: 775, y: 292, s: 70, c: C.lily },
+  { type: 'chamomile', x: 375, y: 375, s: 38 },
+  { type: 'chamomile', x: 830, y: 378, s: 38 },
+  { type: 'sunflower', x: 520, y: 345, s: 38 },
+  { type: 'gerbera', x: 685, y: 345, s: 57, c: C.magenta },
+  { type: 'tulip', x: 770, y: 400, s: 42, c: C.tulipGold },
+  { type: 'aster', x: 440, y: 415, s: 49, c: C.asterPink },
+  { type: 'daisy', x: 555, y: 420, s: 30 },
+  { type: 'gerbera', x: 645, y: 425, s: 57, c: C.orange },
 ]
 
 const TIE = [600, 605] // where the ribbon ties the stems
@@ -53,7 +66,7 @@ function stemFor(f, i) {
   const tie = [TIE[0] + dx * 0.035, TIE[1]]
   const ctrl = [TIE[0] + dx * 0.25, TIE[1] + (f.y - TIE[1]) * 0.55]
   const tilt = ((Math.atan2(f.x - ctrl[0], -(f.y - ctrl[1])) * 180) / Math.PI) * 0.4 // lean a little, not all the way
-  const delay = 1 + i * 0.14
+  const delay = 1 + i * 0.12
   return { d: `M${base} L${tie} Q${ctrl} ${f.x},${f.y}`, tilt, delay, bloomAt: delay + STEM_TIME - 0.2 }
 }
 
@@ -117,7 +130,7 @@ export default function Bouquet() {
             pathLength="1"
             fill="none"
             stroke="#4dffb0"
-            strokeWidth={FLOWERS[i].type === 'breath' ? 1.6 : 3}
+            strokeWidth={['breath', 'chamomile', 'bud'].includes(FLOWERS[i].type) ? 1.6 : 3}
             strokeLinecap="round"
             style={{ animationDelay: `${st.delay}s`, animationDuration: `${STEM_TIME}s` }}
           />
@@ -131,7 +144,7 @@ export default function Bouquet() {
       </g>
 
       {/* flower heads */}
-      <g filter="url(#glow)">
+      <g filter="url(#soft)">
         {order.map((i) => {
           const f = FLOWERS[i]
           const Head = HEADS[f.type]
