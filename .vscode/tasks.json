@@ -7,11 +7,20 @@
       "command": "npm install --no-fund --no-audit && npm run dev",
       "options": {
         "cwd": "${workspaceFolder}/01-Blooming-Flowers",
-        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
       },
       "isBackground": true,
       "problemMatcher": [],
-      "presentation": { "panel": "dedicated", "reveal": "always" }
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
     },
     {
       "label": "🪷 Run 02 Lotus Pond",
@@ -19,11 +28,40 @@
       "command": "npm install --no-fund --no-audit && npm run dev",
       "options": {
         "cwd": "${workspaceFolder}/02-Lotus-Pond",
-        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
       },
       "isBackground": true,
       "problemMatcher": [],
-      "presentation": { "panel": "dedicated", "reveal": "always" }
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "⬆ Push to GitHub",
+      "type": "shell",
+      "command": "git add -A && (git commit -m \"Realistic bouquet: gerberas, asters, dahlia, chamomile\" || echo nothing new to commit) && git remote set-url origin https://github.com/itsleyhford/Flowers.git && git push -u origin main",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
     }
   ]
 }
