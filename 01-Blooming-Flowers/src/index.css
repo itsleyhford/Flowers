@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #05030f;
+}
+
+.night {
+  background:
+    radial-gradient(ellipse at 50% 110%, #2a0d3d 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 0%, #10153d 0%, transparent 55%),
+    linear-gradient(#05030f, #0b0620 60%, #150a2b);
+}
+
+/* stems & grass draw themselves */
+.stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: grow;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: forwards;
+}
+@keyframes grow {
+  to { stroke-dashoffset: 0; }
+}
+
+/* petals, leaves and flower centres pop open */
+.petal, .leaf, .pop {
+  transform-box: fill-box;
+  transform: scale(0);
+  opacity: 0;
+  animation: bloom 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.petal { transform-origin: 50% 100%; }
+.leaf  { transform-origin: 0% 50%; }
+.pop   { transform-origin: 50% 50%; }
+@keyframes bloom {
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* the whole flower sways in the breeze */
+.flower {
+  transform-box: view-box;
+  animation: sway var(--sway, 5s) ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from { transform: rotate(-1.8deg); }
+  to   { transform: rotate(1.8deg); }
+}
+
+/* soft glow breathing behind each bloom */
+.halo {
+  opacity: 0;
+  animation: breathe 3s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: 0.15; }
+  to   { opacity: 0.85; }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fade 2s ease 3.5s forwards;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stem { stroke-dashoffset: 0; animation: none; }
+  .petal, .leaf, .pop { transform: scale(1); opacity: 1; animation: none; }
+  .flower, .halo { animation: none; }
+  .halo { opacity: 0.5; }
+  .fade-in { opacity: 1; animation: none; }
+}
