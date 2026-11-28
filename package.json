@@ -1,0 +1,9 @@
+{
+  "name": "flowers",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix 01-Blooming-Flowers run dev",
+    "flowers": "npm --prefix 01-Blooming-Flowers run dev",
+    "lotus": "npm --prefix 02-Lotus-Pond run dev"
+  }
+}

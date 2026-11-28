@@ -43,15 +43,37 @@ body {
   to { transform: scale(1); opacity: 1; }
 }
 
-/* the whole flower sways in the breeze */
-.flower {
+/* the whole bouquet sways gently */
+.bouquet {
   transform-box: view-box;
-  animation: sway var(--sway, 5s) ease-in-out infinite alternate;
+  animation: sway 6s ease-in-out infinite alternate;
 }
 @keyframes sway {
-  from { transform: rotate(-1.8deg); }
-  to   { transform: rotate(1.8deg); }
+  from { transform: rotate(-1.2deg); }
+  to   { transform: rotate(1.2deg); }
 }
+
+/* wrapping paper unfolds up from the tie */
+.wrap {
+  transform-box: view-box;
+  transform-origin: 600px 612px;
+  transform: scale(0.2, 0);
+  opacity: 0;
+  animation: unwrap 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes unwrap {
+  to { transform: none; opacity: 1; }
+}
+
+/* ribbon loops and tails */
+.loop, .tail {
+  transform-box: fill-box;
+  transform: scale(0);
+  opacity: 0;
+  animation: bloom 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.loop { transform-origin: 100% 60%; }
+.tail { transform-origin: 50% 0%; }
 
 /* soft glow breathing behind each bloom */
 .halo {
@@ -65,7 +87,7 @@ body {
 
 .fade-in {
   opacity: 0;
-  animation: fade 2s ease 3.5s forwards;
+  animation: fade 2s ease 4.5s forwards;
 }
 @keyframes fade {
   from { opacity: 0; transform: translateY(10px); }
@@ -75,7 +97,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .stem { stroke-dashoffset: 0; animation: none; }
   .petal, .leaf, .pop { transform: scale(1); opacity: 1; animation: none; }
-  .flower, .halo { animation: none; }
+  .bouquet, .halo { animation: none; }
+  .wrap, .loop, .tail { transform: none; opacity: 1; animation: none; }
   .halo { opacity: 0.5; }
   .fade-in { opacity: 1; animation: none; }
 }
