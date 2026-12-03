@@ -44,6 +44,65 @@
       }
     },
     {
+      "label": "🐍 Run 03 Python Bouquet",
+      "type": "shell",
+      "command": "py -3 bouquet3d.py || python bouquet3d.py",
+      "options": {
+        "cwd": "${workspaceFolder}/03-Python-Bouquet",
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": true
+      }
+    },
+    {
+      "label": "🐍 Install Python + VS Code extension",
+      "type": "shell",
+      "command": "winget install -e --id Python.Python.3.13 --scope user --accept-package-agreements --accept-source-agreements & code --install-extension ms-python.python & code --install-extension ms-python.debugpy & echo. & echo === Done. Close and reopen VS Code so it finds Python. ===",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🐍 Check Python setup",
+      "type": "shell",
+      "command": "echo --- py launcher --- & py --version & echo --- python --- & python --version & echo --- where --- & where python",
+      "options": {
+        "shell": {
+          "executable": "cmd.exe",
+          "args": [
+            "/d",
+            "/c"
+          ]
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
       "label": "⬆ Push to GitHub",
       "type": "shell",
       "command": "git add -A && (git commit -m \"Realistic bouquet: gerberas, asters, dahlia, chamomile\" || echo nothing new to commit) && git remote set-url origin https://github.com/itsleyhford/Flowers.git && git push -u origin main",

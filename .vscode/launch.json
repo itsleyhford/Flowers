@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🐍 Python Bouquet (big window)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/03-Python-Bouquet/bouquet3d.py",
+      "cwd": "${workspaceFolder}/03-Python-Bouquet",
+      "console": "externalTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "🐍 Python Bouquet (VS Code terminal)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/03-Python-Bouquet/bouquet3d.py",
+      "cwd": "${workspaceFolder}/03-Python-Bouquet",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

@@ -7,6 +7,7 @@ Flowers are SVG (CSS animations); stars, shooting stars and sparkles are drawn o
 |---|---|
 | `01-Blooming-Flowers` | Glowing neon flowers that grow and bloom on a starry night, with rising glitter |
 | `02-Lotus-Pond` | A lotus opening petal by petal on a moonlit pond, with reflections, ripples and fireflies |
+| `03-Python-Bouquet` | A 3D text-character bouquet that grows and sways in the terminal (Python, no installs) |
 
 ## Run one
 
